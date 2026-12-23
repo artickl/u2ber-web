@@ -13,8 +13,8 @@ function App() {
   const [downloads, setDownloads] = useState([])
   const [showDownloads, setShowDownloads] = useState(false)
 
-  // Get API base URL from environment variables, fallback to localhost
-  const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8000'
+  // Use same-origin /api in production; Vite proxies it during development.
+  const API_BASE = import.meta.env.DEV ? (import.meta.env.VITE_API_BASE || 'http://localhost:8000') : ''
 
   // Initialize Google Analytics on mount
   useEffect(() => {

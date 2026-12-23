@@ -296,9 +296,19 @@ lsof -ti :8000  # Find process on port 8000
 kill -9 <PID>   # Kill the process
 ```
 
+### Production deployment
+
+The Docker image serves the built frontend with Nginx. It does not expose the
+Vite development server. Nginx proxies `/api` requests to the backend over the
+private Compose network.
+
+Compose binds ports 5173 and 8000 to `127.0.0.1`; expose the frontend through an
+HTTPS reverse proxy instead of publishing either port directly to the internet.
+
 ### CORS errors
 
-The frontend is configured to proxy API requests through Vite's dev server. In production, ensure CORS headers are properly configured.
+During local development, the Vite server proxies `/api` requests to the
+backend. In production, the browser uses same-origin requests through Nginx.
 
 ## Development Tips
 
